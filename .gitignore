@@ -27,5 +27,3 @@ data/*
 # bkit 플러그인 상태
 .bkit/
 .claude/issue-loop/
-
-.swarm_state/
