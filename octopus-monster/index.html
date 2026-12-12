@@ -82,7 +82,7 @@ small{display:block;margin-top:14px;opacity:.6;font-size:13px}
 const stage=document.getElementById('stage'),say=document.getElementById('say'),mouth=document.getElementById('mouth');
 const OPEN='M130 200 q70 90 140 0 q-70 20 -140 0z',SHUT='M140 210 q60 30 120 0 q-60 50 -120 0z';
 const cap={
- full:[[0,'두근… 두근…'],[1.6,'나윤아…'],[3.4,'너, 손 빨았지?'],[6,'쭈왑… 크르르르…'],[8,'손 빠는 아이는…'],[10.3,'문어괴물이 잡아간다!'],[12.9,'크아아아앙!!'],[15.7,'손 빨지 마!']],
+ full:[[0,'두근… 두근…'],[1.6,'나윤아…'],[3.8,'너, 손 빨았지?'],[6.6,'쭈왑… 크르르르…'],[9.6,'손 빠는 아이는…'],[12.9,'문어괴물이 잡아간다!'],[16.7,'크아아아앙!!'],[19.5,'손 빨지 마!']],
  voice:[[0,'나윤아… 너, 손 빨았지? 손 빠는 아이는… 문어괴물이 잡아간다!']],
  roar:[[0,'크아아아앙!!']],growl:[[0,'크르르르르…']],bub:[[0,'보글보글보글…']],slurp:[[0,'쭈와압!']]};
 const au={};for(const k in cap){const a=new Audio('sounds/'+k+'.mp3');a.preload='auto';au[k]=a}
