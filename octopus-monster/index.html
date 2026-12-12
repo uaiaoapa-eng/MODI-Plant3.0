@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>문어괴물 소리</title>
-<meta name="claude:search" content="A soundboard page with a big purple cartoon octopus monster. Press buttons to hear a synthesized growl, bubbling and slurping tentacle sounds, and a low spoken warning in Korean about washing hands. A playful hand-washing reminder noise maker for kids.">
+<meta name="claude:search" content="A soundboard page with a big purple cartoon octopus monster. Press buttons to hear a synthesized growl, bubbling and slurping tentacle sounds, and a monster voice warning in Korean telling a child not to suck their fingers. A playful thumb-sucking reminder noise maker for kids.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
@@ -39,7 +39,7 @@ small{display:block;margin-top:14px;opacity:.6;font-size:13px}
 </head>
 <body>
 <main>
-<h1>손 안 씻으면 문어괴물이 온다!</h1>
+<h1>손 빨면 문어괴물이 잡아간다!</h1>
 <p>버튼을 누르면 문어괴물이 소리를 내요</p>
 <div id="stage">
 <svg viewBox="0 0 400 360" aria-label="보라색 문어괴물">
@@ -69,88 +69,34 @@ small{display:block;margin-top:14px;opacity:.6;font-size:13px}
 <div id="say" aria-live="polite">&nbsp;</div>
 <div class="btns"><button id="big">괴물 출동!</button></div>
 <div class="btns" style="margin-top:12px">
- <button id="b-growl">크르르 으르렁</button>
- <button id="b-bub">보글보글</button>
- <button id="b-slurp">쭈왑 촉수</button>
- <button id="b-voice">괴물 목소리</button>
+ <button data-s="growl">크르르 으르렁</button>
+ <button data-s="bub">보글보글</button>
+ <button data-s="slurp">쭈왑 촉수</button>
+ <button data-s="voice">괴물 목소리</button>
 </div>
-<div class="name"><label for="nm">이름</label><input id="nm" value="나윤"></div>
-<small>괴물 목소리는 기기의 한국어 음성으로 나와요. 음성이 없으면 글자로만 보여요.</small>
+<small>소리가 안 나면 휴대폰 볼륨을 올려 보세요.</small>
 </main>
 <script>
 {
-let ctx;
-const A=()=>{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();return ctx};
-const stage=document.getElementById('stage'),say=document.getElementById('say'),nm=document.getElementById('nm');
-const mouth=document.getElementById('mouth');
+const stage=document.getElementById('stage'),say=document.getElementById('say'),mouth=document.getElementById('mouth');
 const OPEN='M130 200 q70 90 140 0 q-70 20 -140 0z',SHUT='M140 210 q60 30 120 0 q-60 50 -120 0z';
-
-function noise(c,dur){const b=c.createBuffer(1,c.sampleRate*dur,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=c.createBufferSource();s.buffer=b;return s}
-function dist(c,k){const w=c.createWaveShaper(),n=1024,cu=new Float32Array(n);for(let i=0;i<n;i++){const x=i*2/n-1;cu[i]=(1+k)*x/(1+k*Math.abs(x))}w.curve=cu;return w}
-
-function growl(t0,dur=2.2){
- const c=A(),t=t0??c.currentTime,out=c.createGain();
- out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(.9,t+.25);out.gain.setValueAtTime(.9,t+dur-.5);out.gain.linearRampToValueAtTime(0,t+dur);
- const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(400,t);lp.frequency.linearRampToValueAtTime(900,t+dur*.6);lp.frequency.linearRampToValueAtTime(300,t+dur);lp.Q.value=6;
- const d=dist(c,40);
- // rumble oscillators
- [55,58.5,82].forEach((f,i)=>{const o=c.createOscillator();o.type=i==2?'square':'sawtooth';o.frequency.setValueAtTime(f,t);o.frequency.linearRampToValueAtTime(f*1.35,t+dur*.5);o.frequency.linearRampToValueAtTime(f*.8,t+dur);
-  const g=c.createGain();g.gain.value=i==2?.2:.45;o.connect(g).connect(d);o.start(t);o.stop(t+dur)});
- // throat flutter (tremolo)
- const am=c.createGain();am.gain.value=.6;const lfo=c.createOscillator();lfo.frequency.setValueAtTime(18,t);lfo.frequency.linearRampToValueAtTime(28,t+dur);const lg=c.createGain();lg.gain.value=.4;lfo.connect(lg).connect(am.gain);lfo.start(t);lfo.stop(t+dur);
- // breath noise
- const n=noise(c,dur),bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=600;bp.Q.value=1;const ng=c.createGain();ng.gain.value=.35;n.connect(bp).connect(ng).connect(d);n.start(t);
- d.connect(am).connect(lp).connect(out).connect(c.destination);
- return dur;
-}
-function bubbles(t0,count=14){
- const c=A(),t=t0??c.currentTime;
- for(let i=0;i<count;i++){const s=t+i*.09+Math.random()*.06,o=c.createOscillator(),g=c.createGain(),f=200+Math.random()*500;
-  o.type='sine';o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(f*3,s+.07);
-  g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.35,s+.01);g.gain.exponentialRampToValueAtTime(.001,s+.09);
-  o.connect(g).connect(c.destination);o.start(s);o.stop(s+.1);
-  setTimeout(bubbleUI,(s-c.currentTime)*1000)}
- return count*.09+.2;
-}
-function slurp(t0){
- const c=A(),t=t0??c.currentTime,dur=.9,n=noise(c,dur),bp=c.createBiquadFilter(),g=c.createGain();
- bp.type='bandpass';bp.Q.value=12;bp.frequency.setValueAtTime(300,t);bp.frequency.exponentialRampToValueAtTime(2200,t+.5);bp.frequency.exponentialRampToValueAtTime(500,t+dur);
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1.4,t+.08);g.gain.exponentialRampToValueAtTime(.01,t+dur);
- n.connect(bp).connect(g).connect(c.destination);n.start(t);
- const o=c.createOscillator(),og=c.createGain();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(40,t+.4);og.gain.setValueAtTime(.6,t);og.gain.exponentialRampToValueAtTime(.001,t+.4);o.connect(og).connect(c.destination);o.start(t);o.stop(t+.4);
- return dur;
-}
+const cap={
+ full:[[0,'크르르르…'],[2,'크르르르… 나윤아~'],[5.8,'너… 손 빨았지?'],[11.2,'손 빠는 아이는… 문어괴물이 잡아간다!'],[16.5,'보글보글… 쭈와압!'],[21.2,'손 빨지 마세요!']],
+ voice:[[0,'크르르르… 나윤아~'],[3.8,'너… 손 빨았지?'],[7.5,'손 빠는 아이는… 문어괴물이 잡아간다!']],
+ growl:[[0,'크르르르르…']],bub:[[0,'보글보글보글…']],slurp:[[0,'쭈와압!']]};
+const au={};for(const k in cap){const a=new Audio('sounds/'+k+'.mp3');a.preload='auto';au[k]=a}
+let cur=null;
 function bubbleUI(){const b=document.createElement('span');b.className='bub';b.style.left=(20+Math.random()*60)+'%';stage.appendChild(b);setTimeout(()=>b.remove(),1700)}
-function act(sec){stage.classList.add('shake');mouth.setAttribute('d',OPEN);clearTimeout(act.t);act.t=setTimeout(()=>{stage.classList.remove('shake');mouth.setAttribute('d',SHUT)},sec*1000)}
-
-const lines=()=>{const n=(nm.value.trim()||'나윤');return[
- `크르르르… ${n}야아~`,
- `손… 안 씻었지이?`,
- `손 안 씻는 아이는… 문어괴물이 잡아간다아아!`,
- `보글보글… 쭈왑!`]};
-function speak(text,onend){
- say.textContent=text;
- try{const s=window.speechSynthesis;if(!s){setTimeout(onend,1600);return}
-  const u=new SpeechSynthesisUtterance(text.replace(/[…~]/g,' '));u.lang='ko-KR';u.pitch=0;u.rate=.65;u.volume=1;
-  const v=s.getVoices().find(v=>v.lang&&v.lang.startsWith('ko'));if(v)u.voice=v;
-  let done=false;const fin=()=>{if(!done){done=true;onend&&onend()}};u.onend=fin;u.onerror=fin;setTimeout(fin,6000);
-  s.speak(u)}catch(e){setTimeout(onend,1600)}
+function stop(){if(cur){cur.pause();cur.currentTime=0}stage.classList.remove('shake');mouth.setAttribute('d',SHUT)}
+function play(k){
+ stop();const a=au[k];cur=a;a.currentTime=0;
+ stage.classList.add('shake');mouth.setAttribute('d',OPEN);say.textContent=cap[k][0][1];
+ a.ontimeupdate=()=>{let t=a.currentTime,l='';for(const[c,x]of cap[k])if(t>=c)l=x;say.textContent=l;if(Math.random()<.3)bubbleUI()};
+ a.onended=()=>{stage.classList.remove('shake');mouth.setAttribute('d',SHUT);say.textContent='손 안 빨면 문어괴물은 도망가요!'};
+ a.play().catch(e=>{say.textContent='소리를 재생하지 못했어요. 한 번 더 눌러 주세요.'});
 }
-function voiceOnly(){const L=lines();let i=0;const next=()=>{if(i<L.length-1){act(2.5);speak(L[i++],next)}else say.textContent='손 씻으면 문어괴물은 도망가요!'};next()}
-
-function show(){
- const c=A(),L=lines();speechSynthesis?.cancel?.();
- act(2.6);say.textContent=L[0];growl(c.currentTime,2.4);bubbles(c.currentTime+.3,8);
- setTimeout(()=>{act(2.5);speak(L[0],()=>{act(2.5);speak(L[1],()=>{act(1.4);slurp();growl(A().currentTime+.3,1.6);
-  setTimeout(()=>{act(3.5);speak(L[2],()=>{bubbles(undefined,16);slurp(A().currentTime+1.2);act(2);say.textContent='쭈와압! … 손 씻으면 문어괴물은 도망가요!'})},1200)})})},2500);
-}
-
-document.getElementById('big').onclick=show;
-document.getElementById('b-growl').onclick=()=>act(growl());
-document.getElementById('b-bub').onclick=()=>act(bubbles());
-document.getElementById('b-slurp').onclick=()=>act(slurp());
-document.getElementById('b-voice').onclick=()=>{A();speechSynthesis?.cancel?.();voiceOnly()};
-try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch(e){}
+document.getElementById('big').onclick=()=>play('full');
+for(const b of document.querySelectorAll('[data-s]'))b.onclick=()=>play(b.dataset.s);
 }
 </script>
 </body>
