@@ -8,10 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#0e2a47,#061526);--ink:#eef6ff;--oct:#8b3fd1;--oct2:#6a25a8;--acc:#ffd23f}
+:root{color-scheme:light dark;--bg:#05070d;--ink:#eef6ff;--oct:#3d1a55;--oct2:#1d0a2b;--acc:#ff3b3b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Gowun Dodum",sans-serif;overflow-x:clip;min-height:100vh;
-background-image:radial-gradient(circle at 50% 110%,#1d5d8a 0,transparent 60%)}
+background-image:radial-gradient(circle at 50% 110%,#3a0a1a 0,transparent 65%)}
 main{max-width:900px;margin:auto;padding:20px 16px 40px;text-align:center}
 h1{font:400 clamp(32px,7vw,52px)/1.05 Jua,sans-serif;margin:8px 0 4px;color:var(--acc)}
 p{margin:4px 0 0;opacity:.85}
@@ -23,7 +23,7 @@ svg{width:100%;height:auto;display:block}
 .arm{transform-origin:top center;animation:wig 2.4s ease-in-out infinite}
 .arm:nth-child(even){animation-delay:-1.2s}
 @keyframes wig{50%{transform:rotate(6deg)}}
-#say{font:400 clamp(20px,4.5vw,30px)/1.3 Jua,sans-serif;min-height:2.6em;margin:8px 0;color:#fff;text-shadow:0 2px 0 #4a1680}
+#say{font:400 clamp(20px,4.5vw,30px)/1.3 Jua,sans-serif;min-height:2.6em;margin:8px 0;color:#fff;text-shadow:0 0 12px #ff0000}
 .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 button{font:400 20px Jua,sans-serif;min-height:52px;padding:8px 20px;border:0;border-radius:16px;background:var(--oct);color:#fff;cursor:pointer;box-shadow:0 5px 0 var(--oct2)}
 button:active{transform:translateY(3px);box-shadow:0 2px 0 var(--oct2)}
@@ -43,8 +43,8 @@ small{display:block;margin-top:14px;opacity:.6;font-size:13px}
 <p>버튼을 누르면 문어괴물이 소리를 내요</p>
 <div id="stage">
 <svg viewBox="0 0 400 360" aria-label="보라색 문어괴물">
- <g id="mon">
-  <g fill="#7a33bd">
+ <defs><filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g id="mon">
+  <g fill="#3a1352">
    <path class="arm" d="M110 220 q-40 60 -80 70 q-20 6 -8 18 q40 10 100 -60z"/>
    <path class="arm" d="M150 240 q-20 70 -60 100 q-12 12 4 16 q50 -20 76 -110z"/>
    <path class="arm" d="M190 250 q-6 60 -20 100 q-2 12 12 8 q22 -40 26 -108z"/>
@@ -52,23 +52,24 @@ small{display:block;margin-top:14px;opacity:.6;font-size:13px}
    <path class="arm" d="M250 240 q20 70 60 100 q12 12 -4 16 q-50 -20 -76 -110z"/>
    <path class="arm" d="M290 220 q40 60 80 70 q20 6 8 18 q-40 10 -100 -60z"/>
   </g>
-  <g fill="#c58cf0"><circle cx="40" cy="296" r="5"/><circle cx="100" cy="330" r="5"/><circle cx="358" cy="296" r="5"/><circle cx="300" cy="330" r="5"/><circle cx="180" cy="335" r="4"/><circle cx="220" cy="335" r="4"/></g>
-  <ellipse cx="200" cy="150" rx="135" ry="120" fill="#8b3fd1"/>
-  <ellipse cx="160" cy="80" rx="40" ry="20" fill="#a565e0" opacity=".7"/>
-  <g fill="#6a25a8"><circle cx="110" cy="110" r="10"/><circle cx="290" cy="100" r="13"/><circle cx="250" cy="60" r="7"/></g>
-  <ellipse cx="150" cy="145" rx="34" ry="38" fill="#fff"/><ellipse cx="250" cy="145" rx="34" ry="38" fill="#fff"/>
-  <circle id="p1" cx="155" cy="152" r="16" fill="#1a0a2a"/><circle id="p2" cx="245" cy="152" r="16" fill="#1a0a2a"/>
-  <circle cx="160" cy="146" r="5" fill="#fff"/><circle cx="250" cy="146" r="5" fill="#fff"/>
-  <path d="M112 112 l70 18" stroke="#3d1166" stroke-width="10" stroke-linecap="round"/>
-  <path d="M288 112 l-70 18" stroke="#3d1166" stroke-width="10" stroke-linecap="round"/>
+  <g fill="#8a2a4a"><circle cx="40" cy="296" r="5"/><circle cx="100" cy="330" r="5"/><circle cx="358" cy="296" r="5"/><circle cx="300" cy="330" r="5"/><circle cx="180" cy="335" r="4"/><circle cx="220" cy="335" r="4"/></g>
+  <ellipse cx="200" cy="150" rx="135" ry="120" fill="#4b1a6e"/>
+  <ellipse cx="160" cy="80" rx="40" ry="20" fill="#6b2f96" opacity=".6"/>
+  <g fill="#2a0b3d"><circle cx="110" cy="110" r="10"/><circle cx="290" cy="100" r="13"/><circle cx="250" cy="60" r="7"/></g>
+  <ellipse cx="150" cy="145" rx="36" ry="30" fill="#ffd400" filter="url(#glow)"/><ellipse cx="250" cy="145" rx="36" ry="30" fill="#ffd400" filter="url(#glow)"/>
+  <ellipse cx="152" cy="148" rx="5" ry="24" fill="#120006"/><ellipse cx="248" cy="148" rx="5" ry="24" fill="#120006"/>
+  
+  <path d="M112 112 l70 18" stroke="#14001f" stroke-width="14" stroke-linecap="round"/>
+  <path d="M288 112 l-70 18" stroke="#14001f" stroke-width="14" stroke-linecap="round"/>
   <path id="mouth" d="M140 210 q60 30 120 0 q-60 50 -120 0z" fill="#3d0a3a"/>
-  <g fill="#fff"><path d="M155 214 l8 14 l8 -10z"/><path d="M232 218 l8 10 l8 -14z"/><path d="M193 224 l7 12 l7 -12z"/></g>
+  <g fill="#f3eee0"><path d="M140 212 l10 22 l8 -16z"/><path d="M160 220 l8 20 l8 -16z"/><path d="M185 224 l8 24 l8 -22z"/><path d="M207 224 l8 24 l8 -22z"/><path d="M226 220 l8 20 l8 -18z"/><path d="M244 214 l8 20 l10 -22z"/></g>
  </g>
 </svg>
 </div>
 <div id="say" aria-live="polite">&nbsp;</div>
 <div class="btns"><button id="big">괴물 출동!</button></div>
 <div class="btns" style="margin-top:12px">
+ <button data-s="roar">크아앙 포효</button>
  <button data-s="growl">크르르 으르렁</button>
  <button data-s="bub">보글보글</button>
  <button data-s="slurp">쭈왑 촉수</button>
@@ -81,9 +82,9 @@ small{display:block;margin-top:14px;opacity:.6;font-size:13px}
 const stage=document.getElementById('stage'),say=document.getElementById('say'),mouth=document.getElementById('mouth');
 const OPEN='M130 200 q70 90 140 0 q-70 20 -140 0z',SHUT='M140 210 q60 30 120 0 q-60 50 -120 0z';
 const cap={
- full:[[0,'크르르르…'],[2,'크르르르… 나윤아~'],[5.8,'너… 손 빨았지?'],[11.2,'손 빠는 아이는… 문어괴물이 잡아간다!'],[16.5,'보글보글… 쭈와압!'],[21.2,'손 빨지 마세요!']],
- voice:[[0,'크르르르… 나윤아~'],[3.8,'너… 손 빨았지?'],[7.5,'손 빠는 아이는… 문어괴물이 잡아간다!']],
- growl:[[0,'크르르르르…']],bub:[[0,'보글보글보글…']],slurp:[[0,'쭈와압!']]};
+ full:[[0,'두근… 두근…'],[1.6,'나윤아…'],[3.5,'너, 손 빨았지?'],[6,'쭈왑… 크르르르…'],[8,'손 빠는 아이는…'],[10.2,'문어괴물이 잡아간다!'],[12.7,'크아아아앙!!'],[15.5,'손 빨지 마!']],
+ voice:[[0,'나윤아… 너, 손 빨았지? 손 빠는 아이는… 문어괴물이 잡아간다!']],
+ roar:[[0,'크아아아앙!!']],growl:[[0,'크르르르르…']],bub:[[0,'보글보글보글…']],slurp:[[0,'쭈와압!']]};
 const au={};for(const k in cap){const a=new Audio('sounds/'+k+'.mp3');a.preload='auto';au[k]=a}
 let cur=null;
 function bubbleUI(){const b=document.createElement('span');b.className='bub';b.style.left=(20+Math.random()*60)+'%';stage.appendChild(b);setTimeout(()=>b.remove(),1700)}
@@ -92,7 +93,7 @@ function play(k){
  stop();const a=au[k];cur=a;a.currentTime=0;
  stage.classList.add('shake');mouth.setAttribute('d',OPEN);say.textContent=cap[k][0][1];
  a.ontimeupdate=()=>{let t=a.currentTime,l='';for(const[c,x]of cap[k])if(t>=c)l=x;say.textContent=l;if(Math.random()<.3)bubbleUI()};
- a.onended=()=>{stage.classList.remove('shake');mouth.setAttribute('d',SHUT);say.textContent='손 안 빨면 문어괴물은 도망가요!'};
+ a.onended=()=>{stage.classList.remove('shake');mouth.setAttribute('d',SHUT);say.textContent='손 안 빨면 문어괴물은 못 와요!'};
  a.play().catch(e=>{say.textContent='소리를 재생하지 못했어요. 한 번 더 눌러 주세요.'});
 }
 document.getElementById('big').onclick=()=>play('full');
