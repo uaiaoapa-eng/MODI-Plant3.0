@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>문어괴물 소리</title>
+<meta name="claude:search" content="A soundboard page with a big purple cartoon octopus monster. Press buttons to hear a synthesized growl, bubbling and slurping tentacle sounds, and a low spoken warning in Korean about washing hands. A playful hand-washing reminder noise maker for kids.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0e2a47,#061526);--ink:#eef6ff;--oct:#8b3fd1;--oct2:#6a25a8;--acc:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Gowun Dodum",sans-serif;overflow-x:clip;min-height:100vh;
+background-image:radial-gradient(circle at 50% 110%,#1d5d8a 0,transparent 60%)}
+main{max-width:900px;margin:auto;padding:20px 16px 40px;text-align:center}
+h1{font:400 clamp(32px,7vw,52px)/1.05 Jua,sans-serif;margin:8px 0 4px;color:var(--acc)}
+p{margin:4px 0 0;opacity:.85}
+#stage{position:relative;margin:10px auto 0;width:min(440px,90vw)}
+svg{width:100%;height:auto;display:block}
+#mon{transform-origin:50% 80%;transition:transform .2s}
+.shake #mon{animation:shake .12s infinite}
+@keyframes shake{0%{transform:translate(0,0) scale(1.03)}50%{transform:translate(-4px,2px) scale(1.06)}100%{transform:translate(4px,-2px) scale(1.03)}}
+.arm{transform-origin:top center;animation:wig 2.4s ease-in-out infinite}
+.arm:nth-child(even){animation-delay:-1.2s}
+@keyframes wig{50%{transform:rotate(6deg)}}
+#say{font:400 clamp(20px,4.5vw,30px)/1.3 Jua,sans-serif;min-height:2.6em;margin:8px 0;color:#fff;text-shadow:0 2px 0 #4a1680}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+button{font:400 20px Jua,sans-serif;min-height:52px;padding:8px 20px;border:0;border-radius:16px;background:var(--oct);color:#fff;cursor:pointer;box-shadow:0 5px 0 var(--oct2)}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 var(--oct2)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+#big{background:#e0294a;box-shadow:0 6px 0 #8e1029;font-size:26px;padding:12px 30px;width:min(100%,420px)}
+.name{margin:18px auto 0;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+input{font:16px "Gowun Dodum",sans-serif;padding:10px 12px;border-radius:10px;border:2px solid #3b6a96;background:#0a2038;color:#fff;width:9em}
+small{display:block;margin-top:14px;opacity:.6;font-size:13px}
+.bub{position:absolute;bottom:20%;width:14px;height:14px;border:2px solid #9fd8ff;border-radius:50%;animation:up 1.6s ease-out forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-260px) scale(1.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){.arm,.shake #mon,.bub{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>손 안 씻으면 문어괴물이 온다!</h1>
+<p>버튼을 누르면 문어괴물이 소리를 내요</p>
+<div id="stage">
+<svg viewBox="0 0 400 360" aria-label="보라색 문어괴물">
+ <g id="mon">
+  <g fill="#7a33bd">
+   <path class="arm" d="M110 220 q-40 60 -80 70 q-20 6 -8 18 q40 10 100 -60z"/>
+   <path class="arm" d="M150 240 q-20 70 -60 100 q-12 12 4 16 q50 -20 76 -110z"/>
+   <path class="arm" d="M190 250 q-6 60 -20 100 q-2 12 12 8 q22 -40 26 -108z"/>
+   <path class="arm" d="M210 250 q6 60 20 100 q2 12 -12 8 q-22 -40 -26 -108z"/>
+   <path class="arm" d="M250 240 q20 70 60 100 q12 12 -4 16 q-50 -20 -76 -110z"/>
+   <path class="arm" d="M290 220 q40 60 80 70 q20 6 8 18 q-40 10 -100 -60z"/>
+  </g>
+  <g fill="#c58cf0"><circle cx="40" cy="296" r="5"/><circle cx="100" cy="330" r="5"/><circle cx="358" cy="296" r="5"/><circle cx="300" cy="330" r="5"/><circle cx="180" cy="335" r="4"/><circle cx="220" cy="335" r="4"/></g>
+  <ellipse cx="200" cy="150" rx="135" ry="120" fill="#8b3fd1"/>
+  <ellipse cx="160" cy="80" rx="40" ry="20" fill="#a565e0" opacity=".7"/>
+  <g fill="#6a25a8"><circle cx="110" cy="110" r="10"/><circle cx="290" cy="100" r="13"/><circle cx="250" cy="60" r="7"/></g>
+  <ellipse cx="150" cy="145" rx="34" ry="38" fill="#fff"/><ellipse cx="250" cy="145" rx="34" ry="38" fill="#fff"/>
+  <circle id="p1" cx="155" cy="152" r="16" fill="#1a0a2a"/><circle id="p2" cx="245" cy="152" r="16" fill="#1a0a2a"/>
+  <circle cx="160" cy="146" r="5" fill="#fff"/><circle cx="250" cy="146" r="5" fill="#fff"/>
+  <path d="M112 112 l70 18" stroke="#3d1166" stroke-width="10" stroke-linecap="round"/>
+  <path d="M288 112 l-70 18" stroke="#3d1166" stroke-width="10" stroke-linecap="round"/>
+  <path id="mouth" d="M140 210 q60 30 120 0 q-60 50 -120 0z" fill="#3d0a3a"/>
+  <g fill="#fff"><path d="M155 214 l8 14 l8 -10z"/><path d="M232 218 l8 10 l8 -14z"/><path d="M193 224 l7 12 l7 -12z"/></g>
+ </g>
+</svg>
+</div>
+<div id="say" aria-live="polite">&nbsp;</div>
+<div class="btns"><button id="big">괴물 출동!</button></div>
+<div class="btns" style="margin-top:12px">
+ <button id="b-growl">크르르 으르렁</button>
+ <button id="b-bub">보글보글</button>
+ <button id="b-slurp">쭈왑 촉수</button>
+ <button id="b-voice">괴물 목소리</button>
+</div>
+<div class="name"><label for="nm">이름</label><input id="nm" value="나윤"></div>
+<small>괴물 목소리는 기기의 한국어 음성으로 나와요. 음성이 없으면 글자로만 보여요.</small>
+</main>
+<script>
+{
+let ctx;
+const A=()=>{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();return ctx};
+const stage=document.getElementById('stage'),say=document.getElementById('say'),nm=document.getElementById('nm');
+const mouth=document.getElementById('mouth');
+const OPEN='M130 200 q70 90 140 0 q-70 20 -140 0z',SHUT='M140 210 q60 30 120 0 q-60 50 -120 0z';
+
+function noise(c,dur){const b=c.createBuffer(1,c.sampleRate*dur,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=c.createBufferSource();s.buffer=b;return s}
+function dist(c,k){const w=c.createWaveShaper(),n=1024,cu=new Float32Array(n);for(let i=0;i<n;i++){const x=i*2/n-1;cu[i]=(1+k)*x/(1+k*Math.abs(x))}w.curve=cu;return w}
+
+function growl(t0,dur=2.2){
+ const c=A(),t=t0??c.currentTime,out=c.createGain();
+ out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(.9,t+.25);out.gain.setValueAtTime(.9,t+dur-.5);out.gain.linearRampToValueAtTime(0,t+dur);
+ const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(400,t);lp.frequency.linearRampToValueAtTime(900,t+dur*.6);lp.frequency.linearRampToValueAtTime(300,t+dur);lp.Q.value=6;
+ const d=dist(c,40);
+ // rumble oscillators
+ [55,58.5,82].forEach((f,i)=>{const o=c.createOscillator();o.type=i==2?'square':'sawtooth';o.frequency.setValueAtTime(f,t);o.frequency.linearRampToValueAtTime(f*1.35,t+dur*.5);o.frequency.linearRampToValueAtTime(f*.8,t+dur);
+  const g=c.createGain();g.gain.value=i==2?.2:.45;o.connect(g).connect(d);o.start(t);o.stop(t+dur)});
+ // throat flutter (tremolo)
+ const am=c.createGain();am.gain.value=.6;const lfo=c.createOscillator();lfo.frequency.setValueAtTime(18,t);lfo.frequency.linearRampToValueAtTime(28,t+dur);const lg=c.createGain();lg.gain.value=.4;lfo.connect(lg).connect(am.gain);lfo.start(t);lfo.stop(t+dur);
+ // breath noise
+ const n=noise(c,dur),bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=600;bp.Q.value=1;const ng=c.createGain();ng.gain.value=.35;n.connect(bp).connect(ng).connect(d);n.start(t);
+ d.connect(am).connect(lp).connect(out).connect(c.destination);
+ return dur;
+}
+function bubbles(t0,count=14){
+ const c=A(),t=t0??c.currentTime;
+ for(let i=0;i<count;i++){const s=t+i*.09+Math.random()*.06,o=c.createOscillator(),g=c.createGain(),f=200+Math.random()*500;
+  o.type='sine';o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(f*3,s+.07);
+  g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.35,s+.01);g.gain.exponentialRampToValueAtTime(.001,s+.09);
+  o.connect(g).connect(c.destination);o.start(s);o.stop(s+.1);
+  setTimeout(bubbleUI,(s-c.currentTime)*1000)}
+ return count*.09+.2;
+}
+function slurp(t0){
+ const c=A(),t=t0??c.currentTime,dur=.9,n=noise(c,dur),bp=c.createBiquadFilter(),g=c.createGain();
+ bp.type='bandpass';bp.Q.value=12;bp.frequency.setValueAtTime(300,t);bp.frequency.exponentialRampToValueAtTime(2200,t+.5);bp.frequency.exponentialRampToValueAtTime(500,t+dur);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1.4,t+.08);g.gain.exponentialRampToValueAtTime(.01,t+dur);
+ n.connect(bp).connect(g).connect(c.destination);n.start(t);
+ const o=c.createOscillator(),og=c.createGain();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(40,t+.4);og.gain.setValueAtTime(.6,t);og.gain.exponentialRampToValueAtTime(.001,t+.4);o.connect(og).connect(c.destination);o.start(t);o.stop(t+.4);
+ return dur;
+}
+function bubbleUI(){const b=document.createElement('span');b.className='bub';b.style.left=(20+Math.random()*60)+'%';stage.appendChild(b);setTimeout(()=>b.remove(),1700)}
+function act(sec){stage.classList.add('shake');mouth.setAttribute('d',OPEN);clearTimeout(act.t);act.t=setTimeout(()=>{stage.classList.remove('shake');mouth.setAttribute('d',SHUT)},sec*1000)}
+
+const lines=()=>{const n=(nm.value.trim()||'나윤');return[
+ `크르르르… ${n}야아~`,
+ `손… 안 씻었지이?`,
+ `손 안 씻는 아이는… 문어괴물이 잡아간다아아!`,
+ `보글보글… 쭈왑!`]};
+function speak(text,onend){
+ say.textContent=text;
+ try{const s=window.speechSynthesis;if(!s){setTimeout(onend,1600);return}
+  const u=new SpeechSynthesisUtterance(text.replace(/[…~]/g,' '));u.lang='ko-KR';u.pitch=0;u.rate=.65;u.volume=1;
+  const v=s.getVoices().find(v=>v.lang&&v.lang.startsWith('ko'));if(v)u.voice=v;
+  let done=false;const fin=()=>{if(!done){done=true;onend&&onend()}};u.onend=fin;u.onerror=fin;setTimeout(fin,6000);
+  s.speak(u)}catch(e){setTimeout(onend,1600)}
+}
+function voiceOnly(){const L=lines();let i=0;const next=()=>{if(i<L.length-1){act(2.5);speak(L[i++],next)}else say.textContent='손 씻으면 문어괴물은 도망가요!'};next()}
+
+function show(){
+ const c=A(),L=lines();speechSynthesis?.cancel?.();
+ act(2.6);say.textContent=L[0];growl(c.currentTime,2.4);bubbles(c.currentTime+.3,8);
+ setTimeout(()=>{act(2.5);speak(L[0],()=>{act(2.5);speak(L[1],()=>{act(1.4);slurp();growl(A().currentTime+.3,1.6);
+  setTimeout(()=>{act(3.5);speak(L[2],()=>{bubbles(undefined,16);slurp(A().currentTime+1.2);act(2);say.textContent='쭈와압! … 손 씻으면 문어괴물은 도망가요!'})},1200)})})},2500);
+}
+
+document.getElementById('big').onclick=show;
+document.getElementById('b-growl').onclick=()=>act(growl());
+document.getElementById('b-bub').onclick=()=>act(bubbles());
+document.getElementById('b-slurp').onclick=()=>act(slurp());
+document.getElementById('b-voice').onclick=()=>{A();speechSynthesis?.cancel?.();voiceOnly()};
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch(e){}
+}
+</script>
+</body>
+</html>
