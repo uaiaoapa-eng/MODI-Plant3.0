@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>문어괴물 소리</title>
-<meta name="claude:search" content="A soundboard page with a big purple cartoon octopus monster. Press buttons to hear a synthesized growl, bubbling and slurping tentacle sounds, and a monster voice warning in Korean telling a child not to suck their fingers. A playful thumb-sucking reminder noise maker for kids.">
+<meta name="claude:search" content="A soundboard page with a big purple cartoon octopus monster. Press buttons to hear many different spoken monster lines, a growl, bubbling and slurping tentacle sounds, and a monster voice warning in Korean telling a child not to suck their fingers. A playful thumb-sucking reminder noise maker for kids.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
@@ -31,6 +31,10 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 #big{background:#e0294a;box-shadow:0 6px 0 #8e1029;font-size:26px;padding:12px 30px;width:min(100%,420px)}
 .name{margin:18px auto 0;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
 input{font:16px "Gowun Dodum",sans-serif;padding:10px 12px;border-radius:10px;border:2px solid #3b6a96;background:#0a2038;color:#fff;width:9em}
+h2{font:400 22px Jua,sans-serif;margin:26px 0 10px;color:#ffb3b3}
+.lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px;text-align:start}
+.lines button{font:17px "Gowun Dodum",sans-serif;font-weight:700;text-align:start}
+#rnd{background:#3d1a55}
 small{display:block;margin-top:14px;opacity:.6;font-size:13px}
 .bub{position:absolute;bottom:20%;width:14px;height:14px;border:2px solid #9fd8ff;border-radius:50%;animation:up 1.6s ease-out forwards;pointer-events:none}
 @keyframes up{to{transform:translateY(-260px) scale(1.6);opacity:0}}
@@ -67,37 +71,46 @@ small{display:block;margin-top:14px;opacity:.6;font-size:13px}
 </svg>
 </div>
 <div id="say" aria-live="polite">&nbsp;</div>
-<div class="btns"><button id="big">괴물 출동!</button></div>
-<div class="btns" style="margin-top:12px">
- <button data-s="roar">크아앙 포효</button>
- <button data-s="growl">크르르 으르렁</button>
- <button data-s="bub">보글보글</button>
- <button data-s="slurp">쭈왑 촉수</button>
- <button data-s="voice">괴물 목소리</button>
+<div class="btns"><button id="big">괴물 출동!</button><button id="rnd">아무 말이나</button></div>
+<h2>문어괴물이 하는 말</h2>
+<div class="lines" id="lines"></div>
+<h2>효과음</h2>
+<div class="btns">
+ <button data-f="roar">크아앙 포효</button>
+ <button data-f="growl">크르르 으르렁</button>
+ <button data-f="bub">보글보글</button>
+ <button data-f="slurp">쭈왑 촉수</button>
 </div>
-<small>소리가 안 나면 휴대폰 볼륨을 올려 보세요.</small>
+<small>"괴물 출동!"은 누를 때마다 다른 말이 섞여 나와요. 소리가 안 나면 휴대폰 볼륨을 올려 보세요.</small>
 </main>
 <script>
 {
 const stage=document.getElementById('stage'),say=document.getElementById('say'),mouth=document.getElementById('mouth');
 const OPEN='M130 200 q70 90 140 0 q-70 20 -140 0z',SHUT='M140 210 q60 30 120 0 q-60 50 -120 0z';
-const cap={
- full:[[0,'두근… 두근…'],[1.6,'나윤아…'],[3.8,'너, 손 빨았지?'],[6.6,'쭈왑… 크르르르…'],[9.6,'손 빠는 아이는…'],[12.9,'문어괴물이 잡아간다!'],[16.7,'크아아아앙!!'],[19.5,'손 빨지 마!']],
- voice:[[0,'나윤아… 너, 손 빨았지? 손 빠는 아이는… 문어괴물이 잡아간다!']],
- roar:[[0,'크아아아앙!!']],growl:[[0,'크르르르르…']],bub:[[0,'보글보글보글…']],slurp:[[0,'쭈와압!']]};
-const au={};for(const k in cap){const a=new Audio('sounds/'+k+'.mp3');a.preload='auto';au[k]=a}
-let cur=null;
+const L=['나윤아아… 나는 문어괴물이다.','너, 손 빨았지? 내가 다 보고 있었다.','흐흐흐… 손가락 맛있겠다.','손 빠는 아이는… 깊은 바닷속으로 데려간다!','내 다리는 여덟 개다. 하나, 둘, 셋… 잡았다!','오늘 밤… 창문으로 찾아간다.','쪽쪽 빠는 소리가… 바다까지 들렸다.','손 빨면… 내 촉수가 쭈욱 나온다!','또 빨면… 진짜로 잡아간다.','손 빨지 마라! 알겠지?'];
+const FX={roar:'크아아아앙!!',growl:'크르르르르…',bub:'보글보글보글…',slurp:'쭈와압!'};
+const el=document.getElementById('lines');
+el.innerHTML=L.map((t,i)=>'<button data-l="'+(i+1)+'">'+t+'</button>').join('');
+const player=new Audio();player.preload='auto';
+let q=[],timer;
 function bubbleUI(){const b=document.createElement('span');b.className='bub';b.style.left=(20+Math.random()*60)+'%';stage.appendChild(b);setTimeout(()=>b.remove(),1700)}
-function stop(){if(cur){cur.pause();cur.currentTime=0}stage.classList.remove('shake');mouth.setAttribute('d',SHUT)}
-function play(k){
- stop();const a=au[k];cur=a;a.currentTime=0;
- stage.classList.add('shake');mouth.setAttribute('d',OPEN);say.textContent=cap[k][0][1];
- a.ontimeupdate=()=>{let t=a.currentTime,l='';for(const[c,x]of cap[k])if(t>=c)l=x;say.textContent=l;if(Math.random()<.3)bubbleUI()};
- a.onended=()=>{stage.classList.remove('shake');mouth.setAttribute('d',SHUT);say.textContent='손 안 빨면 문어괴물은 못 와요!'};
- a.play().catch(e=>{say.textContent='소리를 재생하지 못했어요. 한 번 더 눌러 주세요.'});
+function rest(){stage.classList.remove('shake');mouth.setAttribute('d',SHUT);clearInterval(timer)}
+function next(){
+ const it=q.shift();
+ if(!it){rest();say.textContent='손 안 빨면 문어괴물은 못 와요!';return}
+ say.textContent=it.t;stage.classList.add('shake');mouth.setAttribute('d',OPEN);
+ clearInterval(timer);timer=setInterval(()=>{mouth.setAttribute('d',mouth.getAttribute('d')==OPEN?SHUT:OPEN);if(Math.random()<.4)bubbleUI()},180);
+ player.src='sounds/'+it.f+'.mp3';
+ player.play().catch(()=>{rest();say.textContent='소리를 재생하지 못했어요. 한 번 더 눌러 주세요.'});
 }
-document.getElementById('big').onclick=()=>play('full');
-for(const b of document.querySelectorAll('[data-s]'))b.onclick=()=>play(b.dataset.s);
+player.onended=next;
+function run(list){player.pause();q=list;next()}
+const line=i=>({f:'line'+i,t:L[i-1]}),fx=k=>({f:k,t:FX[k]});
+const pick=(arr,n)=>arr.slice().sort(()=>Math.random()-.5).slice(0,n);
+document.getElementById('big').onclick=()=>{const m=pick([2,3,4,5,6,7,8,9],3);run([fx('growl'),line(1),line(m[0]),fx('slurp'),line(m[1]),line(m[2]),fx('roar'),line(10)])};
+document.getElementById('rnd').onclick=()=>run([line(1+Math.floor(Math.random()*10))]);
+el.onclick=e=>{const b=e.target.closest('[data-l]');if(b)run([line(+b.dataset.l)])};
+for(const b of document.querySelectorAll('[data-f]'))b.onclick=()=>run([fx(b.dataset.f)]);
 }
 </script>
 </body>
